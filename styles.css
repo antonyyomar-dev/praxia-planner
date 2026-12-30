@@ -105,3 +105,4 @@ dialog{overscroll-behavior:contain}
 #asistente{bottom:max(12px,env(safe-area-inset-bottom))}
 input,select,textarea{font-size:16px}
 }
+.grid>.card+.card,.grid>.card{margin-top:0}
