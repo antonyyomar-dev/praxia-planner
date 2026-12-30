@@ -106,3 +106,14 @@ dialog{overscroll-behavior:contain}
 input,select,textarea{font-size:16px}
 }
 .grid>.card+.card,.grid>.card{margin-top:0}
+
+/* vidrio translúcido */
+:root{--vidrio:rgba(255,255,255,.06);--borde-vidrio:rgba(255,255,255,.13);--luz-a:rgba(214,140,90,.30);--luz-b:rgba(150,120,170,.24)}
+:root.claro{--vidrio:rgba(255,255,255,.55);--borde-vidrio:rgba(255,255,255,.9);--luz-a:rgba(240,170,110,.35);--luz-b:rgba(170,150,210,.30)}
+body{background:radial-gradient(circle at 95% 0,var(--luz-a),transparent 45%),radial-gradient(circle at 0 75%,var(--luz-a),transparent 40%),radial-gradient(circle at 65% 100%,var(--luz-b),transparent 50%),var(--fondo);background-attachment:fixed}
+.card,.cinta,#asistente,dialog{background:var(--vidrio);border:1px solid var(--borde-vidrio);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%)}
+aside{background:var(--vidrio);border-color:var(--borde-vidrio)}
+input,select,textarea{background:var(--vidrio);border-color:var(--borde-vidrio)}
+#asistente input{background:none}
+option{background:var(--panel)}
+dialog{background:color-mix(in srgb,var(--panel) 80%,transparent)}
