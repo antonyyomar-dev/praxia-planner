@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const ICONOS={"sol": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2\"/>", "corazon": "<path d=\"M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z\"/>", "casa": "<path d=\"m3 11 9-7 9 7M5 10v10h14V10\"/>", "nota": "<path d=\"M6 3h9l4 4v14H6zM9 12h7M9 16h5\"/>", "lupa": "<circle cx=\"11\" cy=\"11\" r=\"6\"/><path d=\"m16 16 5 5\"/>", "mas": "<path d=\"M12 5v14M5 12h14\"/>", "menos": "<path d=\"M5 12h14\"/>", "campana": "<path d=\"M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4\"/>", "tema": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v16M12 8l6 0M12 12h8M12 16h6\"/>", "persona": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-5 15-5 16 0\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "enviar": "<path d=\"M4 12h15M13 6l6 6-6 6\"/>", "check": "<path d=\"m5 12 5 5 9-10\"/>", "lapiz": "<path d=\"m4 20 1-4L16 5l3 3L8 19z\"/>", "izq": "<path d=\"m15 5-7 7 7 7\"/>", "der": "<path d=\"m9 5 7 7-7 7\"/>", "girar": "<path d=\"M20 12a8 8 0 1 1-3-6M18 2v5h-5\"/>", "bajar": "<path d=\"M12 4v11M7 11l5 5 5-5M5 20h14\"/>", "estrella": "<path d=\"m12 3 3 6 6 1-4 4 1 7-6-3-6 3 1-7-4-4 6-1z\"/>", "flor": "<path d=\"M12 9a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm0 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6ZM6 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm12 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "pin": "<path d=\"M9 3h6l-1 7 4 4H6l4-4zM12 14v7\"/>"};
-const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n]}</svg>`;
+const ic = n => `<svg class="i" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n]}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const fec = s => new Date(s + 'T12:00');
@@ -9,18 +9,18 @@ const HOY = () => iso(new Date());
 const nom = (s, o) => fec(s).toLocaleDateString('es', o);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 
-const base = {cfg:{user:'',claro:false,cur:'S/'},events:[],tasks:[],habits:[],mood:{},fitness:[],groceries:[],meals:{},money:[],goals:[],notes:[],boards:[{id:'b1',name:'Mi tablero',items:[]}]};
+const base = {cfg:{user:'',claro:false,cur:'S/'},events:[],tasks:[],habits:[],mood:{},sleep:{},journal:{},fitness:[],groceries:[],meals:{},money:[],goals:[],notes:[],boards:[{id:'b1',name:'Mi tablero',items:[]}]};
 let S = structuredClone(base);
 try { S = {...S, ...JSON.parse(localStorage.getItem('praxia') || '{}')}; } catch(e) {}
 const guardar = () => { try { localStorage.setItem('praxia', JSON.stringify(S)); } catch(e) { toast('No se pudo guardar en este navegador'); } };
 
 const SECCIONES = {
   dia:['Día','sol',{hoy:'Hoy',tareas:'Tareas',calendario:'Calendario',trabajo:'Trabajo',timer:'Temporizador'}],
-  salud:['Salud','corazon',{habit:'Hábitos',care:'Autocuidado',supp:'Suplementos',fitness:'Ejercicio'}],
+  salud:['Salud','corazon',{habit:'Hábitos',care:'Autocuidado',supp:'Suplementos',fitness:'Ejercicio',sueno:'Sueño',diario:'Diario',avance:'Progreso'}],
   hogar:['Hogar y dinero','casa',{compras:'Compras y comidas',dinero:'Dinero',metas:'Metas'}],
   notas:['Notas','nota',{cuaderno:'Cuaderno',tablero:'Tablero de visión',ayuda:'Asistente'}]
 };
-let sec='dia', sub='hoy', dia=HOY(), modo='semana', mes=HOY().slice(0,7), nota=null, tab=S.boards[0].id, pieza=null;
+let rango='semana', sec='dia', sub='hoy', dia=HOY(), modo='semana', mes=HOY().slice(0,7), nota=null, tab=S.boards[0].id, pieza=null;
 
 /* ---------- utilidades de interfaz ---------- */
 function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('ver'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('ver'),2500); }
@@ -101,11 +101,24 @@ const V = {
     return card(titulo,cuerpo,btn('mover',ic('izq'),'-1')+btn('mover',ic('der'),'1')+btn('ahora','Hoy')+['dia','semana','mes'].map(m=>btn('modo',{dia:'Día',semana:'Semana',mes:'Mes'}[m],m,m===modo?'on':'')).join('')+btn('new',ic('mas')+'Evento','events','pri'))
       +card('Seleccionado: '+nom(dia,{day:'numeric',month:'long'}),eventos(dia)+tareas(S.tasks.filter(t=>t.date===dia)));
   },
-  timer:()=>`<section class="card"><div class="reloj" id="reloj">${tiempo()}</div><div class="fila" style="justify-content:center">${[5,15,25,50].map(m=>btn('min',m+' min',m)).join('')}${btn('min','Otro…','0')}</div><div class="fila" style="justify-content:center;margin-top:12px">${btn('play',T.fin?'Pausar':'Iniciar','','pri')}${btn('reset','Reiniciar')}</div></section>`,
+  timer:()=>`<section class="card"><div class="reloj" id="reloj">${tiempo()}</div><div class="fila" style="justify-content:center">${[5,15,25,50].map(m=>btn('min',m+' min',m)).join('')}${btn('min','Otro…','0')}</div><div class="fila" style="justify-content:center;margin-top:12px">${btn('play',T.fin?'Pausar':'Iniciar','','pri')}${btn('reset','Reiniciar')}${btn('sonido',ruido?'Apagar sonido':'Sonido de lluvia','',ruido?'on':'')}</div></section>`,
   habit:()=>habitos('habit'), care:()=>habitos('care'), supp:()=>habitos('supp'),
   fitness(){ const sem=S.fitness.filter(x=>x.date>mas(dia,-7)&&x.date<=dia);
     return `<section class="card">${tira()}</section><div class="grid">${card('Últimos 7 días',`<div class="big">${sem.reduce((t,x)=>t+x.min,0)} min</div><small>${sem.length} sesiones</small>`)}
     ${card('Registro',[...S.fitness].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>fila(x,'fitness',false,`${x.min} min · ${x.date}`)).join('')||vacio('Registra tu primer entrenamiento'),btn('new',ic('mas')+'Ejercicio','fitness','pri'))}</div>`; },
+  sueno(){ const x=S.sleep[dia]||{}, ult=[...Array(7)].map((_,i)=>mas(dia,i-6)), con=ult.filter(f=>horasSueno(S.sleep[f]));
+    const prom=con.length?con.reduce((t,f)=>t+horasSueno(S.sleep[f]),0)/con.length:0;
+    return `<section class="card">${tira()}</section><div class="grid">${card('Registro de la noche',`<label>Me acosté<input type="time" data-sueno="a" value="${esc(x.a)}"></label><label>Me desperté<input type="time" data-sueno="d" value="${esc(x.d)}"></label><div class="big">${horasSueno(x).toFixed(1)} h</div>`)}
+    ${card('Últimos 7 días',ult.map(f=>`<small>${nom(f,{weekday:'short',day:'numeric'})}: ${horasSueno(S.sleep[f]).toFixed(1)} h</small><div class="barra"><i style="width:${Math.min(100,horasSueno(S.sleep[f])/10*100)}%"></i></div>`).join('')+`<b>Promedio: ${prom.toFixed(1)} h</b>`)}</div>`; },
+  diario(){ const ant=Object.keys(S.journal).filter(f=>S.journal[f].trim()).sort().reverse();
+    return `<section class="card">${tira()}</section><div class="grid">${card(nom(dia,{day:'numeric',month:'long'}),`<textarea data-diario aria-label="Entrada del diario" placeholder="¿Cómo te fue hoy?">${esc(S.journal[dia])}</textarea>`)}
+    ${card('Entradas anteriores',ant.map(f=>`<div class="item">${btn('dia',nom(f,{day:'numeric',month:'short',year:'numeric'}),f,f===dia?'on':'')}<div><small>${esc(S.journal[f].slice(0,60))}</small></div></div>`).join('')||vacio('Todavía no has escrito'))}</div>`; },
+  avance(){ const d=fec(dia), ini=rango==='semana'?mas(dia,-((d.getDay()+6)%7)):rango==='mes'?dia.slice(0,7)+'-01':dia.slice(0,4)+'-01-01';
+    const total=rango==='semana'?7:rango==='mes'?new Date(d.getFullYear(),d.getMonth()+1,0).getDate():Math.round((fec(dia.slice(0,4)+'-12-31')-fec(ini))/864e5)+1;
+    const dias=[...Array(total)].map((_,i)=>mas(ini,i)), pas=dias.filter(f=>f<=HOY());
+    const filas=S.habits.map(h=>{const n=pas.filter(f=>hecho(h,f)).length, p=pas.length?Math.round(n/pas.length*100):0;
+      return `<div class="item"><div><b>${esc(h.title)}</b><small>${n} de ${pas.length} días (${p}%) · racha actual: ${racha(h)}</small><div class="mapa">${dias.map(f=>`<i class="${hecho(h,f)?'si':''}" title="${f}"></i>`).join('')}</div></div></div>`}).join('');
+    return card('Progreso de hábitos',filas||vacio('Crea un hábito para ver tu progreso'),['semana','mes','año'].map(r=>btn('rango',r[0].toUpperCase()+r.slice(1),r,r===rango?'on':'')).join('')+btn('mover',ic('izq'),'-1')+btn('mover',ic('der'),'1')); },
   compras(){ const m=S.meals[dia]||{};
     return `<section class="card">${tira()}</section><div class="grid">${card('Lista de compras',`<form data-f="compra" class="fila"><input name="t" placeholder="Producto y Enter" required></form>${S.groceries.map(g=>fila(g,'groceries',g.done,'','compra')).join('')}`,btn('limpiar','Quitar comprados'))}
     ${card('Comidas del día',[['d','Desayuno'],['a','Almuerzo'],['c','Cena']].map(([k,l])=>`<label>${l}<input data-meal="${k}" value="${esc(m[k])}" placeholder="¿Qué vas a comer?"></label>`).join(''))}</div>`; },
@@ -126,9 +139,12 @@ const V = {
     btn('foto','Foto')+btn('pz','Texto','texto')+btn('pz','Nota','nota')+['corazon','flor','estrella','pin'].map(s=>btn('sticker',ic(s),s)).join('')+btn('girar',ic('girar'))+btn('escala',ic('mas'),'1.15')+btn('escala',ic('menos'),'0.87')+btn('quitarPz','Quitar')+btn('bajar',ic('bajar')+'Descargar','','pri')); },
   ayuda:()=>card('Qué puedes decirle al asistente',['gasté 12 en café','ingreso 1500 sueldo','pagar 80 luz el viernes','reunión con el equipo mañana a las 3pm','tarea terminar informe el lunes','comprar leche','hábito leer','nota idea para el proyecto'].map(x=>`<div class="item">${btn('probar',x,x)}</div>`).join('')+'<p><small>Entiende estas frases mediante reglas simples; no es una IA.</small></p>')
 };
+const hecho=(h,f)=>(h.log[f]||0)>=h.goal;
+function racha(h){ let f=hecho(h,HOY())?HOY():mas(HOY(),-1), n=0; while(hecho(h,f)){n++;f=mas(f,-1);} return n; }
+const horasSueno=x=>{ if(!x?.a||!x?.d)return 0; const m=t=>+t.slice(0,2)*60+ +t.slice(3); return ((m(x.d)-m(x.a)+1440)%1440)/60; };
 function habitos(kind){
   const l=S.habits.filter(h=>h.kind===kind), ok=(h,f)=>(h.log[f]||0)>=h.goal, m=S.mood[dia]||{};
-  const col=([k,t])=>card(t,l.filter(h=>h.moment===k).map(h=>fila(h,'habits',ok(h,dia),`${h.log[dia]||0} de ${h.goal}${h.goal>1?' · '+btn('menos','−',h.id)+btn('mas','+',h.id):''}`,'habito')).join('')||vacio('Vacío'));
+  const col=([k,t])=>card(t,l.filter(h=>h.moment===k).map(h=>fila(h,'habits',ok(h,dia),`${h.log[dia]||0} de ${h.goal}${racha(h)?` · racha de ${racha(h)} ${racha(h)===1?'día':'días'}`:''}${h.goal>1?' · '+btn('menos','−',h.id)+btn('mas','+',h.id):''}`,'habito')).join('')||vacio('Vacío'));
   const animo=(k,t)=>`<p><small>${t}</small></p><div class="fila">${['Mal','Bajo','Normal','Bien','Genial'].map(v=>btn('animo',v,k+':'+v,m[k]===v?'on':'')).join('')}</div>`;
   return card(`${nom(dia,{weekday:'long',day:'numeric',month:'long'})} · ${l.filter(h=>ok(h,dia)).length} de ${l.length}`,tira(),btn('new',ic('mas')+'Añadir','habits','pri'))
     +`<div class="grid">${[['manana','Mañana'],['dia','Todo el día'],['noche','Noche']].map(col).join('')}</div>`+(kind==='habit'?card('Cómo me siento',animo('m','Ánimo')+animo('e','Energía')):'');
@@ -138,6 +154,13 @@ function habitos(kind){
 let T={total:1500,resta:1500,fin:0};
 const tiempo=()=>`${String(Math.floor(T.resta/60)).padStart(2,'0')}:${String(T.resta%60).padStart(2,'0')}`;
 setInterval(()=>{ if(!T.fin)return; T.resta=Math.max(0,Math.round((T.fin-Date.now())/1000)); if($('#reloj'))$('#reloj').textContent=tiempo(); if(!T.resta){T.fin=0; toast('Tiempo cumplido'); if(sub==='timer')pintar();} },500);
+
+let ruido=null;
+function sonido(){ if(ruido){ruido.close();ruido=null;return;}
+  const C=window.AudioContext||window.webkitAudioContext; if(!C)return toast('Tu navegador no permite el sonido');
+  ruido=new C(); const b=ruido.createBuffer(1,ruido.sampleRate*4,ruido.sampleRate), x=b.getChannelData(0); let u=0;
+  for(let i=0;i<x.length;i++){u=(u+.04*(Math.random()*2-1))/1.04;x[i]=u*2.5+(Math.random()*2-1)*.04;}
+  const s=ruido.createBufferSource(), g=ruido.createGain(); s.buffer=b; s.loop=true; g.gain.value=.25; s.connect(g).connect(ruido.destination); s.start(); }
 
 /* ---------- asistente ---------- */
 function orden(texto){
@@ -170,7 +193,8 @@ const nuevaPieza=o=>{const p={id:uid(),x:30+Math.random()*120,y:30+Math.random()
 const A={
   sec:d=>{sec=d;sub=Object.keys(SECCIONES[d][2])[0];}, sub:d=>sub=d,
   dia:d=>{dia=d;mes=d.slice(0,7);}, modo:d=>modo=d, ahora:()=>{dia=HOY();mes=dia.slice(0,7);},
-  mover:d=>{ if(sub==='dinero'||modo==='mes'){const x=fec(mes+'-01');x.setMonth(x.getMonth()+ +d);mes=iso(x).slice(0,7);dia=mes+'-01';} else {dia=mas(dia,+d*(modo==='semana'?7:1));mes=dia.slice(0,7);} },
+  rango:d=>rango=d, sonido:()=>sonido(),
+  mover:d=>{ if(sub==='avance'){const x=fec(dia);if(rango==='semana')x.setDate(x.getDate()+7*d);else if(rango==='mes'){x.setDate(1);x.setMonth(x.getMonth()+ +d);}else x.setFullYear(x.getFullYear()+ +d);dia=iso(x);mes=dia.slice(0,7);} else if(sub==='dinero'||modo==='mes'){const x=fec(mes+'-01');x.setMonth(x.getMonth()+ +d);mes=iso(x).slice(0,7);dia=mes+'-01';} else {dia=mas(dia,+d*(modo==='semana'?7:1));mes=dia.slice(0,7);} },
   new:d=>FORM[d](), mov:d=>FORM.money(null,d),
   edit:d=>{const [c,id]=d.split(':'); c==='groceries'?editar(c,id,'Producto',[['title','Nombre']]):FORM[c](id);},
   tarea:d=>{const t=S.tasks.find(x=>x.id===d);t.done=!t.done;},
@@ -239,9 +263,12 @@ document.addEventListener('submit',e=>{
 document.addEventListener('input',e=>{
   const d=e.target.dataset;
   if(d.meal){(S.meals[dia]??={})[d.meal]=e.target.value;guardar();}
+  if(d.sueno){(S.sleep[dia]??={})[d.sueno]=e.target.value;guardar();}
+  if('diario' in d){S.journal[dia]=e.target.value;guardar();}
   if(d.nota){S.notes.find(x=>x.id===nota)[d.nota]=e.target.value;guardar();}
 });
 document.addEventListener('change',e=>{
+  if(e.target.dataset.sueno)return pintar();
   if(e.target.id!=='foto'||!e.target.files[0])return;
   const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
   img.onload=()=>{const k=Math.min(1,500/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);nuevaPieza({type:'foto',src:c.toDataURL('image/jpeg',.8)});e.target.value='';guardar();pintar();};

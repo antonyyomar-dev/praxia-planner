@@ -117,3 +117,5 @@ input,select,textarea{background:var(--vidrio);border-color:var(--borde-vidrio)}
 #asistente input{background:none}
 option{background:var(--panel)}
 dialog{background:color-mix(in srgb,var(--panel) 80%,transparent)}
+
+.mapa{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.mapa i{width:10px;height:10px;border-radius:3px;background:var(--linea)}.mapa i.si{background:var(--acento)}
