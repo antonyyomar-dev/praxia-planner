@@ -13,10 +13,10 @@ try { S = {...S, ...JSON.parse(localStorage.getItem('praxia') || '{}')}; } catch
 const guardar = () => { try { localStorage.setItem('praxia', JSON.stringify(S)); } catch(e) { toast('No se pudo guardar en este navegador'); } };
 
 const SECCIONES = {
-  dia:['☀️ Día',{hoy:'Hoy',tareas:'Tareas',calendario:'Calendario',trabajo:'Trabajo',timer:'Temporizador'}],
-  salud:['💚 Salud',{habit:'Hábitos',care:'Autocuidado',supp:'Suplementos',fitness:'Ejercicio'}],
-  hogar:['🏠 Hogar y dinero',{compras:'Compras y comidas',dinero:'Dinero',metas:'Metas'}],
-  notas:['📝 Notas',{cuaderno:'Cuaderno',tablero:'Tablero de visión',ayuda:'Asistente'}]
+  dia:['☼ Día',{hoy:'Hoy',tareas:'Tareas',calendario:'Calendario',trabajo:'Trabajo',timer:'Temporizador'}],
+  salud:['♡ Salud',{habit:'Hábitos',care:'Autocuidado',supp:'Suplementos',fitness:'Ejercicio'}],
+  hogar:['⌂ Hogar y dinero',{compras:'Compras y comidas',dinero:'Dinero',metas:'Metas'}],
+  notas:['✎ Notas',{cuaderno:'Cuaderno',tablero:'Tablero de visión',ayuda:'Asistente'}]
 };
 let sec='dia', sub='hoy', dia=HOY(), modo='semana', mes=HOY().slice(0,7), nota=null, tab=S.boards[0].id, pieza=null;
 
@@ -45,7 +45,7 @@ function editar(col, id, titulo, campos, extra={}){
       o?Object.assign(o,d):S[col].push({id:uid(),...extra,...d}); },
     o&&(()=>quitar(col,id)));
 }
-const COLORES=[['#4f735c','Verde'],['#4c6f87','Azul'],['#8a5d38','Naranja'],['#865a5a','Rosa'],['#5b5080','Morado']];
+const COLORES=[['#8c5a2b','Ámbar'],['#7a4b3a','Terracota'],['#6b5a3e','Oliva'],['#75505a','Ciruela'],['#5f5750','Piedra']];
 const FORM = {
   events:id=>editar('events',id,'Evento',[['title','Título'],['date','Fecha','date',dia],['start','Inicio','time','09:00'],['end','Fin','time','10:00'],['repeat','Repetir','',"no",[['no','No'],['daily','Cada día'],['weekly','Cada semana']]],['color','Color','',COLORES[0][0],COLORES]]),
   tasks:id=>editar('tasks',id,'Tarea',[['title','Título'],['date','Fecha','date',dia],['time','Hora (opcional)','time'],['area','Área','',sub==='trabajo'?'trabajo':'personal',[['personal','Personal'],['trabajo','Trabajo']]]],{done:false}),
