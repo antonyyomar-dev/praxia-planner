@@ -1,0 +1,15 @@
+{
+  "name": "Praxia Planner",
+  "short_name": "Praxia",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#101a2c",
+  "theme_color": "#101a2c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
