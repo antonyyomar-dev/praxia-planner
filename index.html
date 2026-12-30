@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praxia Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside>
+  <div class="logo"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 3 29 16 16 29 3 16Z" fill="var(--acento)"/><path d="m10 16 4 4 8-8" fill="none" stroke="#182320" stroke-width="3"/></svg><b>Praxia <br>Planner</b></div>
+  <nav id="nav"></nav>
+</aside>
+<div class="cuerpo">
+  <header>
+    <div id="subnav" class="subnav"></div>
+    <div class="acciones">
+      <span id="fecha"></span>
+      <button data-a="buscar" aria-label="Buscar">🔍</button>
+      <button data-a="nuevo" aria-label="Añadir">＋</button>
+      <button data-a="avisos" aria-label="Avisos">🔔</button>
+      <button data-a="tema" aria-label="Cambiar tema">🌓</button>
+      <button data-a="perfil" aria-label="Perfil">👤</button>
+    </div>
+  </header>
+  <main id="vista"></main>
+</div>
+<form id="asistente">
+  <span>✦</span>
+  <input id="orden" placeholder="Escribe: gasté 12 en café, tarea informe mañana…" autocomplete="off">
+  <button type="button" data-a="voz" aria-label="Dictar">🎤</button>
+  <button aria-label="Enviar">➤</button>
+</form>
+<input type="file" id="foto" accept="image/*" hidden>
+<div id="toast" role="status"></div>
+<dialog id="modal"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
