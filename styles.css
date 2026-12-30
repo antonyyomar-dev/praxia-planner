@@ -119,3 +119,17 @@ option{background:var(--panel)}
 dialog{background:color-mix(in srgb,var(--panel) 80%,transparent)}
 
 .mapa{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}.mapa i{width:10px;height:10px;border-radius:3px;background:var(--linea)}.mapa i.si{background:var(--acento)}
+
+/* ancho completo */
+.cuerpo{max-width:none}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));align-items:stretch}
+
+/* modo claro: arena y terracota */
+:root.claro{--fondo:#F7F2EA;--panel:#FFFCF7;--texto:#33302B;--suave:#5F584E;--linea:rgba(51,48,43,.12);--acento:#9C5A3B;--sobre:#FFFCF7;--vidrio:#FFFCF7;--borde-vidrio:rgba(51,48,43,.10);--luz-a:rgba(243,224,211,.7);--luz-b:rgba(232,220,200,.55)}
+:root.claro aside{background:#EFE7DA}
+:root.claro .card,:root.claro .cinta,:root.claro #asistente{box-shadow:0 6px 20px rgba(51,48,43,.07)}
+:root.claro input,:root.claro select,:root.claro textarea{background:#F7F2EA;border-color:rgba(51,48,43,.18)}
+:root.claro #asistente input{background:none}
+:root.claro nav button.on,:root.claro button.pri,:root.claro button.on{color:#FFFCF7}
+:root.claro .subnav button.on{background:none;color:#33302B}
+:root.claro button:not(.pri):not(.on):hover{background:#F3E0D3}
