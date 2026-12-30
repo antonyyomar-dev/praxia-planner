@@ -81,3 +81,27 @@ nav{display:flex;overflow-x:auto}nav button{white-space:nowrap}
 #asistente{left:50%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* pulido: paneles, objetivos táctiles y legibilidad */
+.card{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:18px}
+.cinta{border:1px solid var(--linea);border-radius:16px}
+.grid{gap:16px}
+.card+.card,.grid+.card,.card+.grid,.cinta+.grid{margin-top:16px}
+header{border:0}
+main{container-type:inline-size}
+h2::first-letter,h3::first-letter{text-transform:uppercase}
+button{touch-action:manipulation;min-height:40px;border-radius:10px}
+.check{min-height:0;position:relative}
+.check::after{content:"";position:absolute;inset:-12px}
+.item>b,.item{min-height:52px}
+.item:last-child{border-bottom:0}
+.vacio{padding:14px 0}
+dialog{overscroll-behavior:contain}
+.ev,.pista button{min-height:0}
+:root.claro{color-scheme:light}:root{color-scheme:dark}
+@media(max-width:760px){
+#subnav{flex-wrap:nowrap;overflow-x:auto;width:100%}
+.subnav button{white-space:nowrap}
+#asistente{bottom:max(12px,env(safe-area-inset-bottom))}
+input,select,textarea{font-size:16px}
+}

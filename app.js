@@ -66,7 +66,8 @@ const din=n=>`${esc(S.cfg.cur)} ${n.toLocaleString('es-PE',{minimumFractionDigit
 /* ---------- piezas ---------- */
 const vacio=t=>`<p class="vacio">${t}</p>`;
 const card=(t,cuerpo,btn='')=>`<section class="card"><div class="top"><h3>${t}</h3><div class="fila">${btn}</div></div>${cuerpo}</section>`;
-const btn=(a,t,d='',c='')=>`<button class="${c}" data-a="${a}" data-d="${d}">${t}</button>`;
+const NOMBRES={mover:d=>d<0?'Anterior':'Siguiente',edit:()=>'Editar',girar:()=>'Girar',escala:d=>d>1?'Agrandar':'Achicar',sticker:d=>'Sticker '+d,new:()=>'Añadir',mov:()=>'Añadir',nuevoTab:()=>'Nuevo tablero',tarea:()=>'Marcar tarea',habito:()=>'Marcar hábito',compra:()=>'Marcar producto',pagar:()=>'Marcar pagada'};
+const btn=(a,t,d='',c='')=>`<button type="button" class="${c}" data-a="${a}" data-d="${d}"${NOMBRES[a]&&!t.replace(/<svg.*?<\/svg>/g,'').trim()?` aria-label="${NOMBRES[a](d)}"`:''}>${t}</button>`;
 const fila=(o,col,hecho,info,accion)=>`<div class="item ${hecho?'hecho':''}">${accion?btn(accion,hecho?ic('check'):'',o.id,'check'):''}<div><b>${esc(o.title)}</b><small>${info}</small></div>${btn('edit',ic('lapiz'),col+':'+o.id,'mini')}</div>`;
 const tareas=(l,msg='Sin tareas')=>l.map(t=>fila(t,'tasks',t.done,`${nom(t.date,{day:'numeric',month:'short'})} ${esc(t.time)} · ${t.area}`,'tarea')).join('')||vacio(msg);
 const eventos=f=>evs(f).map(e=>fila(e,'events',false,`${e.start} – ${e.end}`)).join('')||vacio('Sin eventos');
