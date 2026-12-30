@@ -1,4 +1,4 @@
-const C='praxia-v3';
+const C='praxia-v4';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','styles.css','app.js','icon.svg','manifest.webmanifest'])));});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // primero la red (para ver siempre lo último); sin internet, la copia guardada

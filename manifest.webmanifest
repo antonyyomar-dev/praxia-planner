@@ -3,8 +3,8 @@
   "short_name": "Praxia",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#101a2c",
-  "theme_color": "#101a2c",
+  "background_color": "#171717",
+  "theme_color": "#171717",
   "icons": [
     {
       "src": "icon.svg",
